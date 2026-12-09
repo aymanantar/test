@@ -35,37 +35,14 @@
 
 <script>
 
-let currentFile = '';
-
-async function updateImage() {
-    try {
-        const response = await fetch(
-            'latest.txt?t=' + Date.now(),
-            {
-                cache: 'no-store'
-            }
-        );
-
-        const latestFile = (await response.text()).trim();
-
-        if (latestFile !== currentFile) {
-            currentFile = latestFile;
-
-            document.getElementById('img').src =
-                latestFile + '?t=' + Date.now();
-
-            console.log('Loaded:', latestFile);
-        }
-    }
-    catch(err) {
-        console.error(err);
-    }
+function updateImage() {
+    document.getElementById('img').src =
+        'result.png?t=' + Date.now();
 }
 
 updateImage();
 
-// Check every 5 seconds
-setInterval(updateImage, 5000);
+setInterval(updateImage, 10000);
 
 </script>
 
