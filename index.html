@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+
+    <title>Phone Display</title>
+
+    <style>
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            background: black;
+            overflow: hidden;
+        }
+
+        #img {
+            width: 100vw;
+            height: 100vh;
+            object-fit: contain;
+            display: block;
+        }
+    </style>
+</head>
+
+<body>
+
+<img id="img" alt="Latest output">
+
+<script>
+
+let currentFile = '';
+
+async function updateImage() {
+    try {
+        const response = await fetch(
+            'latest.txt?t=' + Date.now(),
+            {
+                cache: 'no-store'
+            }
+        );
+
+        const latestFile = (await response.text()).trim();
+
+        if (latestFile !== currentFile) {
+            currentFile = latestFile;
+
+            document.getElementById('img').src =
+                latestFile + '?t=' + Date.now();
+
+            console.log('Loaded:', latestFile);
+        }
+    }
+    catch(err) {
+        console.error(err);
+    }
+}
+
+updateImage();
+
+// Check every 5 seconds
+setInterval(updateImage, 5000);
+
+</script>
+
+</body>
+</html>
