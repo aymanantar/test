@@ -1,42 +1,29 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="refresh" content="10">
 
-    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-    <meta http-equiv="Pragma" content="no-cache">
-    <meta http-equiv="Expires" content="0">
+<style>
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    background: black;
+    overflow: hidden;
+}
 
-    <title>Phone Display</title>
-
-    <style>
-        html, body {
-            margin: 0;
-            padding: 0;
-            width: 100%;
-            height: 100%;
-            background: black;
-            overflow: hidden;
-        }
-
-        #img {
-            width: 100vw;
-            height: 100vh;
-            object-fit: contain;
-            display: block;
-        }
-    </style>
+img {
+    width: 100vw;
+    height: 100vh;
+    object-fit: contain;
+    display: block;
+}
+</style>
 </head>
 
 <body>
-
-<img id="img" alt="Latest output">
-
-<script>
-document.getElementById('img').src =
-    'result.png';
-</script>
-
+    <img src="result.png">
 </body>
 </html>
