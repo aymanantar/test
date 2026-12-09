@@ -34,16 +34,8 @@
 <img id="img" alt="Latest output">
 
 <script>
-
-function updateImage() {
-    document.getElementById('img').src =
-        'result.png?t=' + Date.now();
-}
-
-updateImage();
-
-setInterval(updateImage, 10000);
-
+document.getElementById('img').src =
+    'result.png';
 </script>
 
 </body>
